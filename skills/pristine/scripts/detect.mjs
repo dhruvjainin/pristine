@@ -102,33 +102,6 @@ for (const file of files) {
     if (!isTokenFile) hexCount += (line.match(/#[0-9a-fA-F]{3,8}\b(?![\w-])/g) || []).filter((h) => /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(h)).length;
   });
 
-  if (/\.(jsx|tsx|vue|svelte|astro)$/.test(file)) {
-    // Deliberately narrow: a scalar history read immediately chooses returned JSX.
-    const historyRenderRe = /\b(?:const|let)\s+(\w+)\s*=\s*([^;{}]*\bhistory\s*(?:\?\.|\.)\s*state\b[^;{}]*);\s*return\s+\(?\s*\1\s*\?\s*\(?\s*</g;
-    let h;
-    while ((h = historyRenderRe.exec(text))) {
-      if (!/\btypeof\s+window\s*!==?\s*["']undefined["']/.test(h[2]) || /=>/.test(h[2])) continue;
-      add(file, text.slice(0, h.index).split("\n").length, "warn", "history-render-parity", "Browser-guarded history.state selects returned JSX. If server-rendered, a marker retained on reload can change the first client tree; verify zero hydration errors on that same history entry. Use server-matching initial state and an observed in-document transition for handoff-only layout. This narrow scan does not prove SSR or cover all render-time reads.");
-    }
-  }
-
-  if (/\.(jsx|tsx|vue|svelte|astro)$/.test(file)) {
-    const ghostRe = /<(\w+)\b((?:[^<>]|=>)*?\bvariant\s*=\s*["'](?:ghost|link)["'](?:[^<>]|=>)*?)>\s*([^<{}]+?)\s*<\/\1>/g;
-    let g;
-    while ((g = ghostRe.exec(text))) {
-      if (g[3].split(/\s+/).length < 3) continue;
-      add(file, text.slice(0, g.index).split("\n").length, "warn", "ghost-text-action", `Text-only ghost/link action "${g[3].slice(0, 40)}": at rest it can read as body text. Check the still capture; use outline or add an icon unless it sits in a group of actions.`);
-    }
-  }
-
-  if (/\.(jsx|tsx|vue|svelte|astro)$/.test(file)) {
-    const bgRe = /\b(?:\w+\.)*(?:isFetching|isRefetching|isValidating|refreshing)\s*&&\s*\(?\s*<(p|div|span|section|Alert|Callout)\b/g;
-    let r;
-    while ((r = bgRe.exec(text))) {
-      add(file, text.slice(0, r.index).split("\n").length, "warn", "background-refresh-shift", `Background refresh flag renders a <${r[1]}>: it appears and disappears on every poll and moves the content below. Reserve the space, show it inside an existing element, or drop it.`);
-    }
-  }
-
   if (!isTokenFile && hexCount >= 8) add(file, 0, "warn", "hardcoded-colors", `${hexCount} hard-coded hex colors outside token files: route through Design System tokens.`);
 
   // same-rule contrast for CSS-ish blocks
@@ -136,11 +109,6 @@ for (const file of files) {
     const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
     let m;
     while ((m = ruleRe.exec(text))) {
-      for (const exclusion of m[1].matchAll(/:not\(\s*[.#][\w-]+\s+\*\s*\)/g)) {
-        if (/:where\(\s*$/.test(m[1].slice(0, exclusion.index))) continue;
-        const line = text.slice(0, m.index + exclusion.index).split("\n").length;
-        add(file, line, "warn", "subtree-exclusion-specificity", "Subtree :not() adds selector specificity even outside the excluded subtree. Use :where(:not(...)) when preserving the cascade; compare computed styles on unaffected routes. This narrow scan does not prove a regression.");
-      }
       const body = m[2];
       const fg = body.match(/(?:^|;|\s)color\s*:\s*([^;!]+)/);
       const bg = body.match(/background(?:-color)?\s*:\s*([^;!]+)/);
