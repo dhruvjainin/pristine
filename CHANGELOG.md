@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- **Positive visual craft & art direction (`reference/art-direction.md`):** Added a dedicated guide to building genuinely premium web UIs — covering 5 concrete aesthetic archetypes (Editorial, Precision Tool, Tactile Minimal, Atmospheric Dark, Bold Expressive), surface materiality (hairline/specular borders, layered shadows, tonal depth), typographic conviction, spatial pacing, real visual proof, and tactile micro-craft.
+- **Massive signal-to-noise overhaul:** Cut total skill context by ~70% across `SKILL.md`, command playbooks, patterns, and all 16 lenses so agents retain aesthetic conviction instead of drowning in repetitive boilerplate.
+- **Removed app-specific QA regression pollution:** Stripped narrow single-app regression rules from `craft-floor.md`, `patterns/` (`app-shell.md`, `dashboards.md`, `chat-and-agents.md`, `landing-pages.md`, `onboarding.md`, `vibe-code-tells.md`), lenses, and `scripts/detect.mjs` (`history-render-parity`, `ghost-text-action`, `background-refresh-shift`, `subtree-exclusion-specificity`).
+- **Streamlined workflows:** Made live Variants optional in `design` and `polish`, consolidated `critique` from 11 Dimensions into 7 crisp Dimensions, simplified `capture.md` to practical desktop/mobile × light/dark verification, and added `## Aesthetic Direction` to `init.md`'s `DESIGN.md` template.
+
 ## 0.8.0
 
 - Add `patterns/app-shell.md`: workspace switcher anchored top-left beside the primary creation action, personal account menu isolated at bottom-left, flat named nav groups instead of opaque "More" drawers, bounded recents, compact desktop rhythm with touch-friendly mobile drawers, and entity-aware `⌘K` / `Ctrl K` global search.

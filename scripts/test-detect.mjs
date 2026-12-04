@@ -1,37 +1,63 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const scan = (name) => {
-  const output = execFileSync(process.execPath, [
-    "skills/pristine/scripts/detect.mjs",
-    `scripts/fixtures/history-hydration/${name}.tsx`,
-    "--json",
-  ], { cwd: root, encoding: "utf8" });
-  const result = JSON.parse(output);
-  assert.equal(result.scanned, 1);
-  return result.findings.filter((finding) => finding.rule === "history-render-parity");
-};
+const tmp = mkdtempSync(join(tmpdir(), "pristine-detect-"));
 
-const before = scan("before");
-assert.equal(before.length, 1, "Direct render-time history marker must be flagged");
-assert.equal(before[0].line, 3);
-assert.equal(before[0].severity, "warn");
-assert.equal(scan("after").length, 0, "Observed path-transition state must pass");
-assert.equal(scan("handlers").length, 0, "History use in effects and handlers must pass");
-console.log("✓ history-render-parity: old render flagged; guarded transition and handlers pass");
-
-for (const [name, expected] of [["before", 1], ["after", 0]]) {
-  const output = execFileSync(process.execPath, [
-    "skills/pristine/scripts/detect.mjs",
-    `scripts/fixtures/subtree-exclusion/${name}.css`,
-    "--json",
-  ], { cwd: root, encoding: "utf8" });
-  const result = JSON.parse(output);
-  assert.equal(result.scanned, 1);
-  const findings = result.findings.filter((finding) => finding.rule === "subtree-exclusion-specificity");
-  assert.equal(findings.length, expected, `${name}: subtree exclusion specificity`);
-  if (expected) assert.equal(findings[0].line, 1);
+function scanFile(name, content) {
+  const filePath = join(tmp, name);
+  writeFileSync(filePath, content, "utf8");
+  try {
+    const output = execFileSync(process.execPath, [
+      "skills/pristine/scripts/detect.mjs",
+      filePath,
+      "--json",
+    ], { cwd: root, encoding: "utf8" });
+    return JSON.parse(output);
+  } catch (err) {
+    return JSON.parse(err.stdout);
+  }
 }
-console.log("✓ subtree-exclusion-specificity: raised specificity flagged; zero-specificity wrapper passes");
+
+try {
+  const badCss = scanFile("bad.css", `
+.btn {
+  outline: none;
+  transition: all 200ms ease-in;
+  color: #cccccc;
+  background-color: #ffffff;
+  background-image: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+`);
+  const rules = new Set(badCss.findings.map((f) => f.rule));
+  assert.ok(rules.has("outline-removed"), "outline: none must be flagged");
+  assert.ok(rules.has("transition-all"), "transition: all must be flagged");
+  assert.ok(rules.has("ease-in"), "ease-in must be flagged");
+  assert.ok(rules.has("low-contrast"), "low contrast must be flagged");
+  assert.ok(rules.has("slop-gradient"), "purple/pink gradient must be flagged");
+  assert.ok(rules.has("no-reduced-motion"), "missing prefers-reduced-motion must be flagged");
+
+  const goodCss = scanFile("good.css", `
+.btn {
+  color: #111111;
+  background-color: #ffffff;
+  transition: transform 150ms ease-out;
+}
+.btn:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+`);
+  assert.equal(goodCss.count, 0, `clean CSS should have zero findings, got ${JSON.stringify(goodCss.findings)}`);
+  console.log("✓ detect.mjs: flags universal UI anti-patterns and passes clean CSS");
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}
+
