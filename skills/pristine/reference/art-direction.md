@@ -50,6 +50,7 @@ Premium pages feel **paced**, not stacked.
 Nothing exposes a low-craft UI faster than empty cards with a stock icon, a title, and two sentences.
 
 - **Show the product or domain artifact:** cropped real UI, interactive live widgets, code/config blocks with syntax hierarchy, before/after comparisons, or clean bespoke SVG diagrams and data charts with real labels and numbers.
+- **Official logos for real brands & tech stacks:** when referencing real companies, AI providers, languages, frameworks, or developer tools, render their real official vector logos — prefer `@lobehub/icons` first, falling back to Simple Icons / Devicon for languages and platforms not in LobeHub. Never use generic `</>` boxes, squiggles, or initials as stand-ins.
 - **Interactive beats static:** when designing a landing page or showcase, a small live interactive preview (e.g. a real toggle, filterable mini-table, live theme/state preview, or responsive code/output switcher) elevates the page from "clean" to "memorable".
 - **Art-directed media:** if using photography or imagery, crop intentionally to a consistent aspect ratio, apply subtle inner framing (`1px solid rgba(0,0,0,0.08)`), and ensure any overlaid text sits on a calibrated scrim.
 
