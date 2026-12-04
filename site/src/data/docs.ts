@@ -72,7 +72,7 @@ export const commandDocs: CommandDoc[] = [
     name: "critique",
     line: "Score a page out of 10, through your users' eyes, with the fixes to reach 10.",
     intro:
-      "Critique is honest review without edits. It screenshots the target in light and dark, on desktop and mobile, walks it as each Persona, and scores 11 Dimensions. Every finding names the element, the value and the fix. It never touches a file.",
+      "Critique is honest review without edits. It screenshots the target in light and dark, on desktop and mobile, walks it as each Persona, and scores 7 Dimensions. Every finding names the element, the value and the fix. It never touches a file.",
     edits: false,
     tryIt: [
       { cmd: "/pristine critique localhost:3000/pricing", note: "A URL is the most accurate target: it captures the real rendered page." },
@@ -84,7 +84,7 @@ export const commandDocs: CommandDoc[] = [
       { t: "Loads context", d: "Reads DESIGN.md for Personas and tokens. Without one, it uses the code as the system and sensible fallback Personas." },
       { t: "Captures before judging", d: "Desktop 1440 and mobile 390, light and dark, full page. Waits for fonts, hydration and hover delays so it doesn't call a loading state a bug." },
       { t: "Walks it as each Persona", d: "Can Maya on a laptop do her job? Can Arjun on a phone? Where do they hesitate, and where do they leave?" },
-      { t: "Places it on a Level, then scores", d: "Level 2 template, 6 clean, 8 considered, 10 memorable. Then 11 Dimensions, each with evidence and the fix to reach 10." },
+      { t: "Places it on a Level, then scores", d: "Level 2 template, 6 clean, 8 considered, 10 memorable. Then 7 Dimensions, each with evidence and the fix to reach 10." },
       { t: "Runs the detector", d: "A static scan for things like tiny text, missing labels and ignored reduced motion. Findings are checked by eye, not trusted blindly." },
     ],
     youGet: [
@@ -166,7 +166,38 @@ export const commandDocs: CommandDoc[] = [
       "If a fix needs a new layout, polish asks first, then shows three live Variants to pick from.",
     ],
     followUp: { cmd: "The error message is clearer now, but the form jumps when it appears. Keep the button still.", note: "Point at what's still wrong; it fixes that and captures again." },
-    related: ["critique", "design"],
+    related: ["critique", "design", "perf"],
+  },
+  {
+    slug: "perf",
+    name: "perf",
+    line: "Measure real load and transition speed across devices, and loop until it hits budget.",
+    intro:
+      "Perf is a goal-driven speed loop. It measures LCP, CLS, INP, and transfer size across desktop and throttled mobile profiles, identifies the actual bottleneck, fixes it, and re-measures until the page meets its budget without sacrificing visual craft.",
+    edits: true,
+    tryIt: [
+      { cmd: "/pristine perf localhost:3000/dashboard", note: "Benchmarks load and navigation across Fast 3G mobile and desktop Wi-Fi." },
+      { cmd: "/pristine perf make the pricing page hit LCP under 1.8s on mobile", note: "Pass an explicit target budget and it loops until the measurement clears it." },
+      { cmd: "/pristine this page feels sluggish on mobile", note: "Plain speed complaints route to perf automatically." },
+    ],
+    steps: [
+      { t: "Establishes a real baseline", d: "Captures cold and warm load metrics (LCP, CLS, INP, blocking resources) across desktop and throttled mobile." },
+      { t: "Finds the true bottleneck", d: "Separates render-blocking fonts, oversized images, hydration waterfalls, and layout shifts instead of guessing." },
+      { t: "Applies targeted fixes", d: "Preloads critical assets, trims unused JS, reserves media dimensions, and keeps animations on compositor properties." },
+      { t: "Re-measures and verifies", d: "Runs the exact same profile after each pass and checks visual parity so nothing regresses." },
+    ],
+    youGet: [
+      "Before / after metric table across desktop and throttled mobile",
+      "Exact file and resource changes with byte and millisecond impact",
+      "Visual parity confirmation after optimization",
+    ],
+    check: [
+      "Reload on a throttled connection in DevTools; above-the-fold content should paint without a layout jump.",
+      "Verify web fonts swap cleanly without shifting headings or buttons.",
+      "Check that deferred scripts did not delay primary interactive controls.",
+    ],
+    followUp: { cmd: "Route transitions between /dashboard and /settings still stall for 500ms. Profile that next.", note: "Point perf at a specific client transition to measure and optimize it." },
+    related: ["polish", "critique"],
   },
 ];
 

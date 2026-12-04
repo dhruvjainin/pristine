@@ -2,9 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Copy from "../components/Copy.astro";
 import ExamplesWipe from "../components/ExamplesWipe.astro";
-import { examples } from "../data/examples";
-import { DIMENSIONS } from "../data/schema";
-import { commands, routes, lenses, targets, levels } from "../data/commands";
+import { commands, routes, lenses, targets, levels, critiqueDimensions, archetypes } from "../data/commands";
 import { laws, lawGroups } from "../data/laws";
 
 const sprout = [
@@ -36,8 +34,8 @@ const install = "npx skills add maddhruv/pristine";
     <div class="container">
       <div class="section__head">
         <p class="eyebrow">Examples</p>
-        <h2 id="examples-h">Eight surfaces, before and after.</h2>
-        <p class="lede">Drag the line. Left is what an agent ships unaided; right is the same product after one Pristine run.</p>
+        <h2 id="examples-h">Five surfaces, before and after.</h2>
+        <p class="lede">Drag the line. Left is a fresh agent with no design skills; right is <code>/pristine</code> on the exact same brief and data.</p>
       </div>
       <ExamplesWipe />
     </div>
@@ -47,7 +45,7 @@ const install = "npx skills add maddhruv/pristine";
     <div class="container">
       <div class="section__head">
         <p class="eyebrow">Commands</p>
-        <h2 id="commands-h">Four commands. Each one looks before it judges.</h2>
+        <h2 id="commands-h">Five commands. Each one looks before it judges.</h2>
         <p class="lede">Every command reads your <code>DESIGN.md</code>, captures the real UI, and holds it to the same craft floor. Point any of them at a URL, a screenshot, a file, or a feature name.</p>
       </div>
 
@@ -99,6 +97,26 @@ const install = "npx skills add maddhruv/pristine";
     </div>
   </section>
 
+  <section class="section" id="art-direction" aria-labelledby="art-h">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Art direction</p>
+        <h2 id="art-h">Five archetypes, not one template.</h2>
+        <p class="lede">Passing a checklist keeps a page from looking broken. Art direction is what makes it look designed: a committed aesthetic, real surface materiality, typographic conviction, and official brand and language logos instead of generic placeholders.</p>
+      </div>
+      <ol class="archs">
+        {archetypes.map((a, i) => (
+          <li class="arch">
+            <span class="arch__n mono">0{i + 1}</span>
+            <h3 class="arch__name">{a.name}</h3>
+            <p class="arch__for mono">{a.for}</p>
+            <p class="arch__craft">{a.craft}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <section class="section" id="built" aria-labelledby="built-h">
     <div class="container">
       <div class="section__head">
@@ -143,8 +161,8 @@ const install = "npx skills add maddhruv/pristine";
           <p class="matrix__cap">Real captures: the SaaS landing page, after one run.</p>
         </div>
         <div>
-          <h3 class="how__h">Eleven Dimensions, scored out of 10</h3>
-          <ol class="dims">{DIMENSIONS.map((d) => <li>{d}</li>)}</ol>
+          <h3 class="how__h">Seven Dimensions, scored out of 10</h3>
+          <ol class="dims">{critiqueDimensions.map((d) => <li>{d}</li>)}</ol>
           <h3 class="how__h how__h--gap">Placed on a Level first</h3>
           <ul class="levels">
             {levels.map((l) => (
@@ -273,6 +291,16 @@ const install = "npx skills add maddhruv/pristine";
   }
   @media (max-width: 640px) { .lead h1 { font-size: var(--text-2xl); } .lead { padding-block: var(--s-6) var(--s-5); } }
   .cmds__more { margin-top: var(--s-6); }
+  .archs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .arch { display: grid; grid-template-columns: 32px 230px 240px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--rule); }
+  .arch__n { font-size: var(--text-xs); color: var(--ink-3); }
+  .arch__name { font: italic 400 var(--text-xl)/1.2 var(--font-display); }
+  .arch__for { font-size: var(--text-xs); color: var(--ink-3); }
+  .arch__craft { font-size: var(--text-sm); color: var(--ink-2); }
+  @media (max-width: 960px) {
+    .arch { grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
+    .arch__for, .arch__craft { grid-column: 2; }
+  }
   .row__more a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 640px) {
     .chips li { padding: 0; }
