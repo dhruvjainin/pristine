@@ -54,6 +54,7 @@ Remove or rewrite these on sight — do not just tone them down:
 - **The generic SaaS template stack:** centered badge pill + centered headline + two buttons + logo strip + 3 identical icon-in-a-box cards with no real product visual.
 - **Cards inside cards** (nested padded boxes instead of spacing/dividers) and **thick colored `border-left` stripes** on every card/callout.
 - **Emoji or Unicode glyphs (`✨ 🚀 ✓`)** used as the UI icon system, or mixed icon sets with inconsistent stroke weights.
+- **Hand-drawn placeholders or generic `</>` / terminal icons for real brands and technologies:** whenever a UI references a real company, AI model/provider, programming language, framework, or platform, use its real official vector logo — prefer `@lobehub/icons` (`icons.lobehub.com`) first, falling back to official SVG libraries (Simple Icons, Devicon) for languages or tools not in LobeHub, sized consistently and verified for contrast in light and dark modes.
 - **Monotonous fade-up-on-scroll** on every section, **hover-lift on non-clickable cards**, and **elastic/bounce easing** on routine UI controls.
 - **Hype filler copy:** "Unlock", "Supercharge", "Seamless", "Elevate", "Revolutionize", "Next-gen", "All-in-one".
 - **Fake decorative charts** (sparklines/bars with no axes, labels, or real data) and **gradient letter-avatars**.

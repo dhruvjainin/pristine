@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- **Official brand, company, and language logos:** Added explicit rules in `reference/craft-floor.md` and `reference/art-direction.md` banning generic `</>` / squiggle / letter-badge placeholders for real brands, companies, AI providers, languages, frameworks, and tools — preferring `@lobehub/icons` first and official SVG sets (Simple Icons / Devicon) as fallback.
+
 ## 1.0.0
 
 - **Positive visual craft & art direction (`reference/art-direction.md`):** Added a dedicated guide to building genuinely premium web UIs — covering 5 concrete aesthetic archetypes (Editorial, Precision Tool, Tactile Minimal, Atmospheric Dark, Bold Expressive), surface materiality (hairline/specular borders, layered shadows, tonal depth), typographic conviction, spatial pacing, real visual proof, and tactile micro-craft.
