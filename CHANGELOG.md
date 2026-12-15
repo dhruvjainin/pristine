@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- **Expanded vibe-code tells (`reference/patterns/vibe-code-tells.md`):** Added anti-patterns for trailing arrows on every button, middle-dot word separators, AI-slop placeholder names and hollow words, overused eyebrows, default cream canvases, single italic headline words, sparkle icons, wrapping everything in cards, decorative numbered sections, pulsing green dots, missing horizontal container padding, blurry hero glows, default Instrument font pairings, hero pill badges, fabricated stats, staccato two-word sentences, scroll-fade sections, and gratuitous dithering.
+
 ## 1.0.1
 
 - **Official brand, company, and language logos:** Added explicit rules in `reference/craft-floor.md` and `reference/art-direction.md` banning generic `</>` / squiggle / letter-badge placeholders for real brands, companies, AI providers, languages, frameworks, and tools — preferring `@lobehub/icons` first and official SVG sets (Simple Icons / Devicon) as fallback.
